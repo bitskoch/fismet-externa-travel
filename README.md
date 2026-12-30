@@ -12,11 +12,12 @@
    where id = (select id from auth.users where email = 'admin@ejemplo.com');
    ```
 
-## Produccion (solo tras aprobar)
-- Trabajar en la rama dev; pasar a main con un pull request aprobado.
-- Usar otro proyecto Supabase. Migrar con: ENV_FILE=.env.production npm run db:migrate
-- Render > Static Site, rama main, build: npm ci && npm run build, carpeta: out
-- Definir en Render las dos variables NEXT_PUBLIC_*. No subir DATABASE_URL.
+## Producción
+
+1. Crear un proyecto Supabase de producción y aplicar las migraciones con `ENV_FILE=.env.production npm run db:migrate` usando una conexión de base de datos de ese proyecto.
+2. En Render crear un Blueprint desde este repositorio. `render.yaml` publica el sitio estático desde `main`.
+3. Configurar en Render `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` con la URL y clave pública del proyecto de producción.
+4. Mantener `DATABASE_URL` y los archivos de entorno privados fuera del repositorio. La conexión de migración se usa únicamente donde se ejecutan las migraciones.
 
 ## Registro de viajes
 

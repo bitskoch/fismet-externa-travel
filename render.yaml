@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: fismet-externa-travel
+    runtime: static
+    branch: main
+    buildCommand: npm ci && node scripts/check-production-env.mjs && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
