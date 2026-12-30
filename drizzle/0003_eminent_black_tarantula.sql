@@ -1,0 +1,1 @@
+ALTER TABLE "comprobantes" ADD COLUMN "descripcion" text;
